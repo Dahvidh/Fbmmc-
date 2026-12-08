@@ -6,6 +6,12 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Plus, Minus, Accessibilit
 import type { SiteContent } from "@/lib/content";
 
 const rise = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
+const valueItems: { number: string; title: string; desc: string; Icon: LucideIcon }[] = [
+  { number: "01", title: "Worship", desc: "Making room to encounter God together.", Icon: Cross },
+  { number: "02", title: "Growth", desc: "Learning, asking questions and growing in faith through every season of life.", Icon: BookOpen },
+  { number: "03", title: "Community", desc: "Building relationships where every generation has a place.", Icon: Users },
+  { number: "04", title: "Service", desc: "Sharing the love of Christ through care and practical action.", Icon: HandHeart }
+];
 
 export default function ChurchSite({ content }: { content: SiteContent }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,7 +75,7 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
       <section className="values section-pad" id="our-heart">
         <motion.div className="values-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>03</span> WHAT GUIDES US</div><h2>Faith in action.<br/><em>Love in community.</em></h2><p className="values-intro">A living faith expressed through worship, growth, fellowship and service.</p></motion.div>
         <div className="values-list">
-          {[["01","Worship","Making room to encounter God together.",Cross],["02","Growth","Learning, asking questions and growing in faith through every season of life.",BookOpen],["03","Community","Building relationships where every generation has a place.",Users],["04","Service","Sharing the love of Christ through care and practical action.",HandHeart]].map(([number,title,desc,Icon]) => <motion.article className="value-item" key={String(number)} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><span>{String(number)}</span><div><h3>{String(title)}</h3><p>{String(desc)}</p></div><Icon size={21} strokeWidth={1.3} className="value-symbol"/></motion.article>)}
+          {valueItems.map(({ number, title, desc, Icon }) => <motion.article className="value-item" key={number} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><span>{number}</span><div><h3>{title}</h3><p>{desc}</p></div><Icon size={21} strokeWidth={1.3} className="value-symbol"/></motion.article>)}
         </div>
         <p className="verification-note">Our official mission, vision and church history will be added after confirmation by church leadership.</p>
       </section>
