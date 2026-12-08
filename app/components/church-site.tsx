@@ -2,17 +2,10 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Plus, Minus, Accessibility, Cross, Heart, Users, BookOpen, Music2, HandHeart, CalendarDays, MapPin, Phone, Mail, Youtube, Instagram, Facebook, Play, ChevronRight } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X, Cross, Heart, Users, BookOpen, Music2, HandHeart, CalendarDays, MapPin, Phone, Mail, Youtube, Instagram, Facebook, Play, Accessibility, Plus, Minus, Clock3, Church, ChevronRight } from "lucide-react";
 import type { SiteContent } from "@/lib/content";
 
-const rise = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
-const valueItems: { number: string; title: string; desc: string; Icon: LucideIcon }[] = [
-  { number: "01", title: "Worship", desc: "Making room to encounter God together.", Icon: Cross },
-  { number: "02", title: "Growth", desc: "Learning, asking questions and growing in faith through every season of life.", Icon: BookOpen },
-  { number: "03", title: "Community", desc: "Building relationships where every generation has a place.", Icon: Users },
-  { number: "04", title: "Service", desc: "Sharing the love of Christ through care and practical action.", Icon: HandHeart }
-];
+const fadeUp = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } };
 
 export default function ChurchSite({ content }: { content: SiteContent }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,93 +13,84 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const systemReduced = useReducedMotion();
   const calm = reduceMotion || systemReduced;
-  const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : rise;
-  const nav = [["Home", "#home"], ["Our Church", "#about"], ["Ministries", "#ministries"], ["Messages", "#messages"], ["Events", "#events"], ["Visit", "#visit"]];
+  const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : fadeUp;
+  const nav = [["Home", "#home"], ["About", "#about"], ["Ministries", "#ministries"], ["Messages", "#messages"], ["Events", "#events"]];
   const closeMenu = () => setMenuOpen(false);
-  const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#visit";
+  const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#contact";
+  const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\\d]/g, "") : "#contact";
 
-  return <div className="site-shell" style={{ fontSize: `${fontScale}rem` }}>
+  return <div className="site-shell new-site" style={{ fontSize: `${fontScale}rem` }}>
     <a className="skip-link" href="#main">Skip to content</a>
-    {content.announcements?.length > 0 && <div className="announcement"><span className="announcement-dot" />{content.announcements[0]}</div>}
+    {content.announcements?.length > 0 && <div className="announcement"><span className="announcement-dot"/> {content.announcements[0]}</div>}
     <header className="site-header" id="top">
       <a className="brand" href="#home" aria-label="FBMMC Ikate home" onClick={closeMenu}>
-        <span className="brand-mark"><Cross size={22} strokeWidth={1.5}/></span>
+        <span className="brand-mark"><Cross size={23}/></span>
         <span className="brand-copy"><strong>FBMMC</strong><small>IKATE · LAGOS</small></span>
       </a>
-      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={`primary-nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation">
         {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-        <a className="nav-cta" href="#visit" onClick={closeMenu}>Plan your visit <ArrowUpRight size={15}/></a>
+        <a className="nav-cta" href="#visit" onClick={closeMenu}>Plan a visit <ArrowUpRight size={16}/></a>
       </nav>
     </header>
 
     <main id="main">
-      <section className="hero" id="home">
-        <div className="hero-image" role="img" aria-label="Warm light falling across a church sanctuary" />
-        <div className="hero-shade" />
-        <motion.div className="hero-content" initial={calm ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22,0.75,0.25,1] }}>
-          <p className="eyebrow"><span className="eyebrow-line"/>{content.eyebrow}</p>
-          <h1>{content.heroTitle.split("\n").map((line, i) => <span key={i} className={i === 1 ? "hero-accent" : ""}>{line}<br/></span>)}</h1>
-          <p className="hero-lede">{content.heroText}</p>
-          <div className="hero-actions"><a className="button button-orange" href="#visit">Plan your visit <ArrowUpRight size={16}/></a><a className="text-link" href="#about">Discover our church <ArrowDown size={15}/></a></div>
-        </motion.div>
-        <div className="hero-caption"><span>FOLAWIYO BANKOLE MEMORIAL METHODIST CHURCH</span><span>IKATE · SURULERE · LAGOS</span></div>
-        <a className="scroll-cue" href="#welcome"><span/><span>SCROLL TO EXPLORE</span></a>
-      </section>
-
-      <section className="welcome section-pad" id="welcome">
-        <motion.div className="section-kicker" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}><span>01</span> YOU ARE WELCOME HERE</motion.div>
-        <div className="welcome-grid">
-          <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}><p className="overline">A church for every generation</p><h2>Faith is better<br/><em>when shared.</em></h2></motion.div>
-          <motion.div className="welcome-copy" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}><p>{content.welcomeMessage}</p><a className="underlined-link" href="#about">Get to know us <ArrowUpRight size={16}/></a></motion.div>
+      <section className="fresh-hero" id="home">
+        <div className="fresh-hero-copy">
+          <div className="fresh-eyebrow"><span/> FOLAWIYO BANKOLE MEMORIAL METHODIST CHURCH</div>
+          <h1>A place to grow<br/>in <em>faith & love.</em></h1>
+          <p>{content.heroText}</p>
+          <div className="fresh-hero-actions"><a className="fresh-button" href="#visit">Join us this Sunday <ArrowRight size={17}/></a><a className="fresh-link" href="#about">Get to know us <ArrowUpRight size={16}/></a></div>
+          <div className="hero-trust"><span><Cross size={16}/> CHRIST-CENTRED</span><span><Users size={16}/> COMMUNITY-FOCUSED</span></div>
         </div>
-        <div className="service-strip">
-          <div className="service-intro"><span className="live-dot"/> GATHER WITH US</div>
-          <div className="service-times">{content.serviceTimes.map((service) => <div key={service.label}><strong>{service.label}</strong><span>{service.time}</span></div>)}</div>
-          <a href="#visit" className="service-arrow" aria-label="See visit information"><ArrowUpRight/></a>
+        <div className="fresh-hero-visual">
+          <img src="https://images.unsplash.com/photo-1519683109079-d5f539e1542f?auto=format&fit=crop&w=1800&q=85" alt="Sunlight streaming into a peaceful church sanctuary"/>
+          <div className="hero-photo-label"><span className="label-icon"><Church size={20}/></span><span><strong>Welcome home.</strong><small>There's a place for you here.</small></span></div>
+          <div className="hero-orange-shape"/>
         </div>
+        <div className="hero-bottom-note">IKATE <span>•</span> SURULERE <span>•</span> LAGOS, NIGERIA</div>
       </section>
 
-      <section className="story section-pad" id="about">
-        <motion.div className="story-photo" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1500&q=85" alt="Sunlight illuminating rows of seats inside a church" loading="lazy"/><span className="photo-note">A COMMUNITY OF FAITH</span></motion.div>
-        <motion.div className="story-copy" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>02</span> OUR CHURCH</div><p className="overline">More than a Sunday gathering</p><h2>A place to<br/><em>belong.</em></h2><p>{content.aboutIntro}</p><a className="button button-outline" href="#our-heart">Our story & values <ArrowUpRight size={16}/></a></motion.div>
+      <section className="welcome-band" id="welcome">
+        <div className="welcome-band-heading"><span className="section-tag">YOU ARE WELCOME</span><h2>Church is not just<br/>where we go. It's <em>who we are.</em></h2></div>
+        <p>{content.welcomeMessage}</p>
+        <a href="#visit" className="round-arrow" aria-label="Plan your visit"><ArrowUpRight/></a>
       </section>
 
-      <section className="values section-pad" id="our-heart">
-        <motion.div className="values-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>03</span> WHAT GUIDES US</div><h2>Faith in action.<br/><em>Love in community.</em></h2><p className="values-intro">A living faith expressed through worship, growth, fellowship and service.</p></motion.div>
-        <div className="values-list">
-          {valueItems.map(({ number, title, desc, Icon }) => <motion.article className="value-item" key={number} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><span>{number}</span><div><h3>{title}</h3><p>{desc}</p></div><Icon size={21} strokeWidth={1.3} className="value-symbol"/></motion.article>)}
-        </div>
-        <p className="verification-note">Our official mission, vision and church history will be added after confirmation by church leadership.</p>
+      <section className="service-panel" aria-label="Service information">
+        <div className="service-panel-title"><span className="service-icon"><Clock3 size={21}/></span><div><small>COME WORSHIP WITH US</small><strong>Gather with us</strong></div></div>
+        <div className="service-panel-times">{content.serviceTimes.map(service => <div key={service.label}><span>{service.label}</span><strong>{service.time}</strong></div>)}</div>
+        <a href="#visit" className="service-more">VISITOR INFORMATION <ArrowRight size={15}/></a>
       </section>
 
-      <section className="ministries section-pad" id="ministries">
-        <div className="section-topline"><div><div className="section-kicker"><span>04</span> FIND YOUR PLACE</div><h2>Life is richer<br/><em>together.</em></h2></div><p>There is room to connect, contribute and grow. Explore the life of our church community.</p></div>
-        <div className="ministry-grid">{content.ministries.map((ministry, i) => <motion.article className="ministry-card" key={ministry.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} transition={{ delay: calm ? 0 : i * 0.05 }}><span className="card-no">0{i+1}</span><h3>{ministry.name}</h3><p>{ministry.description}</p>{ministry.status && <small>{ministry.status}</small>}</motion.article>)}</div>
+      <section className="fresh-about" id="about">
+        <div className="about-image-wrap"><img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1300&q=85" alt="Warm, welcoming church interior"/><div className="about-image-stamp"><Cross size={25}/><span>FAITH<br/>HOPE<br/>LOVE</span></div></div>
+        <div className="about-copy"><span className="section-tag">A LITTLE ABOUT US</span><h2>Rooted in<br/>tradition.<br/><em>Alive in faith.</em></h2><p>{content.aboutIntro}</p><p className="about-extra">At FBMMC Ikate, we believe every person deserves a place to worship, find encouragement and make a difference. Come as you are; let us grow together.</p><a className="text-arrow" href="#our-values">Discover what guides us <ArrowRight size={17}/></a></div>
       </section>
 
-      <section className="media-feature" id="messages">
-        <div className="media-backdrop"/>
-        <motion.div className="media-content" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>05</span> WORDS THAT STAY WITH YOU</div><p className="overline">Listen. Reflect. Grow.</p><h2>Take the message<br/><em>with you.</em></h2><p>Explore sermons, worship moments and messages from the FBMMC community.</p><a className="button button-orange" href="#sermon-library">Explore messages <ArrowUpRight size={16}/></a></motion.div>
-        <div className="media-art" aria-hidden="true"><div className="media-ring"/><Cross size={118} strokeWidth={0.8}/></div>
+      <section className="values-ribbon" id="our-values"><div><span>OUR HEART</span><h2>Faith that makes<br/>a difference.</h2></div><div className="value-ribbon-items"><article><Cross/><h3>Worship</h3><p>Honouring God together.</p></article><article><BookOpen/><h3>Growth</h3><p>Learning and living the Word.</p></article><article><Users/><h3>Fellowship</h3><p>Doing life as one family.</p></article><article><HandHeart/><h3>Service</h3><p>Showing Christ's love in action.</p></article></div></section>
+
+      <section className="fresh-ministries" id="ministries">
+        <div className="fresh-section-heading"><div><span className="section-tag">FIND YOUR PEOPLE</span><h2>There's a place<br/>for <em>everyone.</em></h2></div><p>Faith grows stronger when we grow together. Find a community where you can connect, contribute and belong.</p></div>
+        <div className="fresh-ministry-grid">{content.ministries.map((ministry, i) => <motion.article className="fresh-ministry-card" key={ministry.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ delay: calm ? 0 : i * .06 }}><span className="ministry-index">0{i+1}</span><div className="ministry-card-icon">{i % 4 === 0 ? <Users/> : i % 4 === 1 ? <Heart/> : i % 4 === 2 ? <Music2/> : <BookOpen/>}</div><h3>{ministry.name}</h3><p>{ministry.description}</p>{ministry.status && <small>{ministry.status}</small>}<ArrowUpRight className="ministry-arrow"/></motion.article>)}</div>
       </section>
 
-      <section className="sermons section-pad" id="sermon-library"><div className="section-topline"><div><div className="section-kicker"><span>06</span> THE MESSAGE LIBRARY</div><h2>Listen &<br/><em>be renewed.</em></h2></div><p>Messages and media will appear here as they are shared by the church.</p></div>
-        <div className="sermon-list">{content.sermons.length ? content.sermons.map((sermon) => <article className="sermon-row" key={sermon.title}><span className="sermon-date">{sermon.date}</span><div><h3>{sermon.title}</h3><p>{sermon.speaker || "FBMMC Ikate"}{sermon.description ? " · " + sermon.description : ""}</p></div>{sermon.url && <a href={sermon.url} target="_blank" rel="noreferrer" aria-label={`Play ${sermon.title}`}><Play size={18}/></a>}</article>) : <div className="empty-state">Sermons and recordings will be published here soon.</div>}</div>
-      </section>
+      <section className="fresh-message" id="messages"><div className="message-photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1300&q=85" alt="A peaceful church worship space"/><span className="play-mark"><Play fill="currentColor"/></span></div><div className="message-copy"><span className="section-tag">A WORD FOR YOUR WEEK</span><h2>Take the<br/><em>message</em><br/>with you.</h2><p>Make room for reflection and encouragement. Explore sermons, worship moments and messages from our church family.</p><a className="fresh-button" href="#sermon-library">Explore messages <ArrowRight size={17}/></a></div></section>
 
-      <section className="events section-pad" id="events"><div className="section-topline"><div><div className="section-kicker"><span>07</span> WHAT'S HAPPENING</div><h2>Life at<br/><em>FBMMC.</em></h2></div><p>Gatherings, celebrations and opportunities to grow together.</p></div><div className="event-grid">{content.events.length ? content.events.map((event) => <article className="event-card" key={event.title}><span className="event-date"><CalendarDays size={14}/>{event.date}</span><h3>{event.title}</h3><p>{event.description}</p>{event.link && <a href={event.link}>More details <ArrowUpRight size={14}/></a>}</article>) : <div className="empty-state">Church events and announcements will be shared here.</div>}</div></section>
+      <section className="fresh-sermons" id="sermon-library"><div className="fresh-section-heading"><div><span className="section-tag">WATCH & LISTEN</span><h2>Messages to<br/><em>strengthen you.</em></h2></div><p>Catch up on a message or revisit a moment that spoke to you.</p></div><div className="fresh-sermon-list">{content.sermons.length ? content.sermons.map(sermon => <article key={sermon.title}><span>{sermon.date}</span><div><h3>{sermon.title}</h3><p>{sermon.speaker || "FBMMC Ikate"}{sermon.description ? " · " + sermon.description : ""}</p></div>{sermon.url && <a href={sermon.url} target="_blank" rel="noreferrer" aria-label={`Play ${sermon.title}`}><Play size={17}/></a>}</article>) : <div className="fresh-empty">New messages and recordings will be shared here. Please check back soon.</div>}</div></section>
 
-      <section className="prayer section-pad" id="prayer"><motion.div className="prayer-inner" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>08</span> WE WOULD LOVE TO HEAR FROM YOU</div><h2>How can we<br/><em>pray with you?</em></h2><p>Life can bring joy, questions and difficult seasons. If you would like someone from the church to pray with you, reach out privately.</p><a className="button button-light" href={emailHref}>Contact the church <ArrowUpRight size={16}/></a></motion.div><Heart className="prayer-mark" strokeWidth={0.7}/></section>
+      <section className="fresh-events" id="events"><div className="fresh-section-heading"><div><span className="section-tag">LIFE TOGETHER</span><h2>Coming up at<br/><em>our church.</em></h2></div><p>There's always a reason to come together. Keep up with what's happening in our church community.</p></div><div className="fresh-event-grid">{content.events.length ? content.events.map(event => <article key={event.title}><span className="event-date"><CalendarDays size={17}/>{event.date}</span><h3>{event.title}</h3><p>{event.description}</p>{event.link && <a href={event.link}>Event details <ArrowUpRight size={15}/></a>}</article>) : <div className="fresh-empty">Church events and announcements will appear here.</div>}</div></section>
 
-      <section className="visit section-pad" id="visit"><motion.div className="visit-main" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>09</span> YOUR NEXT STEP</div><p className="overline">Your seat is waiting</p><h2>Come as you are.<br/><em>We'll welcome you.</em></h2><p>We would be glad to welcome you at FBMMC Ikate. Get in touch before your visit for the latest service information.</p><a className="button button-orange" href={emailHref}>Get in touch <ArrowUpRight size={16}/></a></motion.div>
-        <motion.div className="visit-details" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="detail-block"><span><MapPin size={14}/> FIND US</span><strong>{content.address}</strong><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`} target="_blank" rel="noreferrer">Open directions <ArrowUpRight size={14}/></a></div><div className="detail-block"><span><Phone size={14}/> CALL OR WRITE</span><strong>{content.phone}</strong><strong>{content.email}</strong></div><div className="detail-block"><span><CalendarDays size={14}/> GATHER WITH US</span>{content.serviceTimes.map((service) => <p key={service.label}><b>{service.label}:</b> {service.time}</p>)}</div></motion.div>
-      </section>
+      <section className="prayer-callout" id="prayer"><div className="prayer-icon"><Heart size={27}/></div><div><span>YOU DON'T HAVE TO WALK ALONE</span><h2>Can we pray with you?</h2><p>Whatever season of life you're in, we'd be honoured to stand with you in prayer.</p></div><a href={emailHref}>Share a prayer request <ArrowUpRight size={17}/></a></section>
 
-      <section className="giving section-pad" id="giving"><motion.div className="giving-copy" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><div className="section-kicker"><span>10</span> GENEROSITY & SERVICE</div><h2>Giving is an act<br/><em>of love.</em></h2><p>{content.giving.intro}</p></motion.div><motion.div className="giving-note" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}><HandHeart size={36} strokeWidth={1.2} className="giving-star"/><p>For verified giving details, please speak directly with the church office. We do not publish unconfirmed account information.</p><a className="underlined-link" href="#visit">Contact the church <ArrowUpRight size={16}/></a></motion.div></section>
+      <section className="fresh-visit" id="visit"><div className="visit-copy"><span className="section-tag">YOUR FIRST SUNDAY</span><h2>We'd love<br/>to <em>meet you.</em></h2><p>Whether it's your first time in church or you're finding your way back, you are welcome at FBMMC Ikate. We look forward to meeting you.</p><a className="fresh-button" href={emailHref}>Let us know you're coming <ArrowRight size={17}/></a></div><div className="visit-card"><div className="visit-card-heading"><span><MapPin size={18}/></span><div><small>COME FIND US</small><strong>Visit FBMMC Ikate</strong></div></div><p>{content.address}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`} target="_blank" rel="noreferrer" className="text-arrow">Get directions <ArrowUpRight size={16}/></a><div className="visit-divider"/><div className="visit-contact"><a href={phoneHref}><Phone size={17}/>{content.phone}</a><a href={emailHref}><Mail size={17}/>{content.email}</a></div><div className="visit-divider"/><small className="visit-service-label">SERVICE TIMES</small>{content.serviceTimes.map(service => <div className="visit-time" key={service.label}><span>{service.label}</span><strong>{service.time}</strong></div>)}</div></section>
+
+      <section className="fresh-giving" id="giving"><div className="giving-icon"><HandHeart size={28}/></div><div><span className="section-tag">GENEROSITY IN ACTION</span><h2>Love gives.<br/><em>Faith serves.</em></h2><p>{content.giving.intro}</p></div><a href="#contact" className="fresh-link">Speak with the church <ArrowUpRight size={16}/></a></section>
+
+      <section className="fresh-contact" id="contact"><div><span className="section-tag">STAY CONNECTED</span><h2>Let's keep<br/>in <em>touch.</em></h2><p>Have a question, need directions or want to know more about church life? Reach out to us.</p></div><div className="contact-links"><a href={phoneHref}><Phone/> <span><small>CALL US</small><strong>{content.phone}</strong></span><ArrowUpRight/></a><a href={emailHref}><Mail/> <span><small>EMAIL US</small><strong>{content.email}</strong></span><ArrowUpRight/></a></div></section>
     </main>
 
-    <footer className="site-footer"><div className="footer-top"><a className="brand brand-footer" href="#home"><span className="brand-mark"><Cross size={22}/></span><span className="brand-copy"><strong>FBMMC</strong><small>IKATE · LAGOS</small></span></a><p>Rooted in faith.<br/><em>Growing in love.</em></p><a className="back-top" href="#top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.churchName}.</span><span>IKATE · SURULERE · LAGOS</span><a href="/admin">Content admin</a></div><div className="social-links">{content.youtube && <a href={content.youtube} aria-label="YouTube"><Youtube/></a>}{content.instagram && <a href={content.instagram} aria-label="Instagram"><Instagram/></a>}{content.facebook && <a href={content.facebook} aria-label="Facebook"><Facebook/></a>}</div></footer>
+    <footer className="fresh-footer"><div className="fresh-footer-top"><a className="brand fresh-footer-brand" href="#home"><span className="brand-mark"><Cross size={23}/></span><span className="brand-copy"><strong>FBMMC</strong><small>IKATE · LAGOS</small></span></a><p>Rooted in faith.<br/><em>Growing in love.</em></p><a href="#top" className="footer-top-link">BACK TO TOP ↑</a></div><div className="fresh-footer-bottom"><span>© {new Date().getFullYear()} {content.churchName}.</span><span>IKATE · SURULERE · LAGOS</span><a href="/admin">Content admin</a></div><div className="fresh-social">{content.youtube && <a href={content.youtube} aria-label="YouTube"><Youtube/></a>}{content.instagram && <a href={content.instagram} aria-label="Instagram"><Instagram/></a>}{content.facebook && <a href={content.facebook} aria-label="Facebook"><Facebook/></a>}</div></footer>
 
     <div className="access-tools" aria-label="Display preferences"><span><Accessibility size={16}/> Display</span><button onClick={() => setFontScale(v => Math.max(.9, +(v-.05).toFixed(2)))} aria-label="Decrease text size"><Minus size={14}/></button><button onClick={() => setFontScale(v => Math.min(1.2, +(v+.05).toFixed(2)))} aria-label="Increase text size"><Plus size={14}/></button><button className={reduceMotion ? "active" : ""} onClick={() => setReduceMotion(v => !v)} aria-pressed={reduceMotion}>Motion {reduceMotion ? "off" : "on"}</button></div>
   </div>;
