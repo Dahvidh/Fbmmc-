@@ -22,7 +22,6 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : rise;
   const nav = [["Home", "#home"], ["Our Church", "#about"], ["Ministries", "#ministries"], ["Messages", "#messages"], ["Events", "#events"], ["Visit", "#visit"]];
   const closeMenu = () => setMenuOpen(false);
-  const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\d]/g, "") : "#visit";
   const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#visit";
 
   return <div className="site-shell" style={{ fontSize: `${fontScale}rem` }}>
