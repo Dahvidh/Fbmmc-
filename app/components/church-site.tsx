@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Plus, Minus, Accessibility, Cross, Heart, Users, BookOpen, Music2, HandHeart, CalendarDays, MapPin, Phone, Mail, Youtube, Instagram, Facebook, Play, ChevronRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { SiteContent } from "@/lib/content";
 
 const rise = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } };
