@@ -1,0 +1,28 @@
+{
+  "churchName":"Folawiyo Bankole Memorial Methodist Church",
+  "shortName":"FBMMC Ikate",
+  "eyebrow":"A place to belong • A faith to live",
+  "heroTitle":"Rooted in faith.\nGrowing in love.",
+  "heroText":"A church family in Ikate, Surulere, Lagos. Come as you are, worship with us, and find a community walking together in faith.",
+  "serviceTimes":[{"label":"Sunday Worship","time":"Service time to be confirmed"},{"label":"Midweek Gathering","time":"Schedule to be confirmed"}],
+  "address":"Ikate, Surulere, Lagos, Nigeria",
+  "phone":"Church contact to be confirmed",
+  "email":"Church email to be confirmed",
+  "whatsapp":"","youtube":"","instagram":"","facebook":"",
+  "aboutIntro":"FBMMC Ikate is a Methodist church community in Lagos. We gather to worship, grow in faith, serve our neighbours and build meaningful relationships across generations.",
+  "mission":"To be confirmed by church leadership.",
+  "vision":"To be confirmed by church leadership.",
+  "history":"The church's official history and milestones will be published here after verification by the church.",
+  "welcomeMessage":"Whether you are visiting for the first time, returning to church, or looking for a place to grow, you are welcome here.",
+  "ministries":[
+    {"name":"Children & Families","description":"A welcoming space for children and families to grow in faith together.","status":"Details to be confirmed"},
+    {"name":"Youth Fellowship","description":"A place for young people to connect, grow and serve.","status":"Details to be confirmed"},
+    {"name":"Choir & Music","description":"Serving the church through music, praise and worship.","status":"Details to be confirmed"},
+    {"name":"Men's Fellowship","description":"Building fellowship, faith and service among men.","status":"Details to be confirmed"},
+    {"name":"Women's Fellowship","description":"Growing together through faith, friendship and service.","status":"Details to be confirmed"},
+    {"name":"Prayer & Bible Study","description":"Gathering to pray, learn and deepen our understanding of Scripture.","status":"Details to be confirmed"}
+  ],
+  "events":[],"sermons":[],"announcements":[],
+  "giving":{"intro":"Your generosity supports the ministry and work of the church. Please contact the church office for verified giving instructions.","bankName":"To be confirmed","accountName":"To be confirmed","accountNumber":"To be confirmed"},
+  "livestreamUrl":"","lastUpdated":"2026-12-08"
+}
