@@ -25,7 +25,7 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
 
   return <div className="site-shell new-site" style={{ fontSize: `${fontScale}rem` }}>
     <a className="skip-link" href="#main">Skip to content</a>
-    {alertItems.length > 0 && <section className="church-alert-ticker" aria-label="Church alerts"><div className="ticker-label"><span className="ticker-live-dot"/> CHURCH ALERTS</div><div className="ticker-window"><div className="ticker-track">{[...alertItems, ...alertItems].map((item, i) => <a className="ticker-item" href={item.href} key={`${item.label}-${i}`} aria-hidden={i >= alertItems.length}><strong>{item.label}</strong><span>{item.text}</span><ArrowUpRight size={14}/></a>)}</div></div><a className="ticker-view-all" href="#notices">ALL NOTICES <ArrowRight size={14}/></a></section>}
+    {alertItems.length > 0 && <section className="church-alert-ticker" aria-label="Church alerts"><div className="ticker-label"><span className="ticker-live-dot"/> CHURCH ALERTS</div><div className="ticker-window"><div className="ticker-track">{[...alertItems, ...alertItems].map((item, i) => <a className="ticker-item" href={item.href} key={`${item.label}-${i}`} aria-hidden={i >= alertItems.length} tabIndex={i >= alertItems.length ? -1 : 0}><strong>{item.label}</strong><span>{item.text}</span><ArrowUpRight size={14}/></a>)}</div></div><a className="ticker-view-all" href="#notices">ALL NOTICES <ArrowRight size={14}/></a></section>}
     <header className="site-header" id="top">
       <a className="brand" href="#home" aria-label="FBMMC Ikate home" onClick={closeMenu}>
         <span className="brand-mark"><Cross size={23}/></span>
