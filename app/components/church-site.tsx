@@ -18,10 +18,14 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const closeMenu = () => setMenuOpen(false);
   const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#contact";
   const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\\d]/g, "") : "#contact";
+  const alertItems = [
+    ...(content.announcements || []).map(text => ({ label: "ANNOUNCEMENT", text, href: "#notices" })),
+    ...(content.events || []).map(event => ({ label: "UPCOMING EVENT", text: `${event.date} — ${event.title}`, href: "#notices" })),
+  ];
 
   return <div className="site-shell new-site" style={{ fontSize: `${fontScale}rem` }}>
     <a className="skip-link" href="#main">Skip to content</a>
-    {content.announcements?.length > 0 && <a className="announcement" href="#notices"><span className="announcement-dot"/> Latest church notice <span className="announcement-more">View notices <ArrowRight size={14}/></span></a>}
+    {alertItems.length > 0 && <section className="church-alert-ticker" aria-label="Church alerts"><div className="ticker-label"><span className="ticker-live-dot"/> CHURCH ALERTS</div><div className="ticker-window"><div className="ticker-track">{[...alertItems, ...alertItems].map((item, i) => <a className="ticker-item" href={item.href} key={`${item.label}-${i}`} aria-hidden={i >= alertItems.length}><strong>{item.label}</strong><span>{item.text}</span><ArrowUpRight size={14}/></a>)}</div></div><a className="ticker-view-all" href="#notices">ALL NOTICES <ArrowRight size={14}/></a></section>}
     <header className="site-header" id="top">
       <a className="brand" href="#home" aria-label="FBMMC Ikate home" onClick={closeMenu}>
         <span className="brand-mark"><Cross size={23}/></span>
