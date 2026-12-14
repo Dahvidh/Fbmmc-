@@ -153,3 +153,28 @@ body{background:var(--paper);font-family:var(--sans);line-height:1.62}
   .notice-event-item { grid-template-columns: 1fr; gap: 9px; }
   .announcement-more { font-size: .65rem; }
 }
+
+
+/* Continuous church alert carousel */
+.church-alert-ticker{position:relative;z-index:31;min-height:48px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:0 var(--page-pad);background:var(--green-deep);color:#fff;overflow:hidden}
+.ticker-label{height:100%;display:flex;align-items:center;gap:9px;color:#f5a45f;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.ticker-live-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(238,135,52,.16)}
+.ticker-window{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+.ticker-track{width:max-content;display:flex;align-items:center;animation:churchTickerScroll 38s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 38px 0 0;color:#fff;font-size:12px;white-space:nowrap;text-decoration:none;transition:color .2s}
+.ticker-item strong{color:#f5a45f;font-size:9px;letter-spacing:.12em}
+.ticker-item span{opacity:.94}
+.ticker-item svg{color:#f5a45f}
+.ticker-item:hover{color:#ffd4ad}
+.church-alert-ticker:hover .ticker-track,.church-alert-ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-view-all{display:flex;align-items:center;gap:8px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.ticker-view-all:hover{color:#f5a45f}
+@keyframes churchTickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .church-alert-ticker{grid-template-columns:1fr auto;gap:8px 14px;padding:10px var(--page-pad);min-height:64px}
+ .ticker-label{grid-column:1/-1;font-size:8px}
+ .ticker-window{grid-column:1;grid-row:2}
+ .ticker-item{font-size:11px;padding-right:28px}
+ .ticker-view-all{grid-column:2;grid-row:2;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}.ticker-window{overflow-x:auto;mask-image:none}}
