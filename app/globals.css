@@ -130,3 +130,26 @@ body{background:var(--paper);font-family:var(--sans);line-height:1.62}
  .fresh-sermon-list h3{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.fresh-hero-visual>img,.about-image-wrap>img,.message-photo img{transition:none}}
+
+
+/* Church notices: clear, text-led announcement and event layout */
+.announcement { text-decoration: none; }
+.announcement-more { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.fresh-notices { padding-top: clamp(76px, 10vw, 132px); padding-bottom: clamp(76px, 10vw, 132px); }
+.notices-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(34px, 7vw, 100px); margin-top: clamp(34px, 5vw, 66px); }
+.notices-column-heading { padding-bottom: 20px; border-bottom: 1px solid rgba(6, 75, 50, .2); }
+.notices-column-heading h3 { margin: 9px 0 0; font-family: var(--font-display, "Instrument Serif", serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; line-height: .98; letter-spacing: -.035em; }
+.announcement-list, .notice-event-list { display: grid; }
+.announcement-item { display: grid; grid-template-columns: 38px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(6, 75, 50, .13); }
+.notice-number { color: #ee8734; font-size: .75rem; font-weight: 800; letter-spacing: .08em; padding-top: 4px; }
+.announcement-item p { margin: 0; color: var(--ink, #183b2b); line-height: 1.65; }
+.notice-event-item { display: grid; grid-template-columns: minmax(105px, .38fr) 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid rgba(6, 75, 50, .13); }
+.notice-event-date { display: flex; align-items: flex-start; gap: 8px; color: #087b48; font-size: .78rem; font-weight: 700; line-height: 1.4; }
+.notice-event-item h4 { margin: 0 0 7px; font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em; }
+.notice-event-item p { margin: 0; color: #56665d; font-size: .92rem; line-height: 1.6; }
+.notice-event-item a { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: #087b48; font-size: .78rem; font-weight: 800; text-decoration: none; }
+@media (max-width: 760px) {
+  .notices-layout { grid-template-columns: 1fr; gap: 42px; }
+  .notice-event-item { grid-template-columns: 1fr; gap: 9px; }
+  .announcement-more { font-size: .65rem; }
+}
