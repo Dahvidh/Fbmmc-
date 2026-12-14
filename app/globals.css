@@ -26,3 +26,107 @@
 @media(max-width:390px){.fresh-hero h1{font-size:47px}.hero-trust{flex-wrap:wrap}.fresh-hero-visual{height:320px}.fresh-section-heading h2{font-size:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .admin-shell{min-height:100vh;background:#f4f8f3;color:var(--ink)}.admin-header{height:78px;padding:0 var(--page-pad);display:flex;align-items:center;justify-content:space-between;background:var(--green-deep);color:#fff}.admin-brand{display:flex;align-items:center;gap:12px}.admin-mark{width:38px;height:38px;border:1px solid var(--orange);border-radius:10px;display:grid;place-items:center;color:var(--orange)}.admin-brand>span:last-child{display:grid;line-height:1.2;letter-spacing:.12em}.admin-brand small{font-size:9px;color:#c2d0c4;margin-top:4px}.admin-back{display:flex;gap:8px;align-items:center;font-size:12px}.admin-main{max-width:900px;margin:0 auto;padding:75px 24px}.admin-kicker{display:flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.12em}.admin-main h1{font-size:clamp(42px,6vw,64px);margin:20px 0}.admin-lede{max-width:620px;color:#6c776d;font-size:14px;line-height:1.8;margin-bottom:35px}.login-panel,.editor-panel{background:#fff;border:1px solid #dfe8df;border-radius:12px;padding:28px;box-shadow:0 16px 45px rgba(20,39,30,.06)}.login-panel{max-width:520px}.login-panel label,.editor-panel>label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}.password-field{height:52px;border:1px solid #cbd6cb;border-radius:6px;display:flex;align-items:center;gap:12px;padding:0 14px;margin-bottom:18px;color:var(--green)}.password-field input{border:0;outline:0;flex:1;min-width:0;font:inherit}.admin-save{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--green);color:white;border:0;border-radius:6px;padding:14px 20px;font-weight:800;font-size:12px}.admin-save:disabled{opacity:.6}.editor-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.editor-toolbar>span,.admin-logout{display:flex;align-items:center;gap:8px;font-size:12px}.editor-toolbar>span{font-weight:700;color:var(--green)}.admin-logout{background:none;border:0;color:#677368}.editor-panel textarea{width:100%;min-height:480px;resize:vertical;border:1px solid #cbd6cb;border-radius:6px;padding:16px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1b3022;background:#fbfcfa}.editor-hint,.admin-footnote{font-size:11px;color:#788277;line-height:1.7;margin:12px 0 20px}.admin-error,.admin-success{padding:12px 15px;font-size:12px;margin-top:18px;border-radius:6px}.admin-error{background:#fff0eb;color:#963e23}.admin-success{background:#e8f4eb;color:#176b45}.admin-footnote{margin-top:28px}
+
+
+/* Editorial UI refinement: one dominant canvas, varied layouts, tactile controls */
+:root{
+  --paper:#f7f7f2;
+  --ink:#183b2b;
+  --muted:#66756a;
+  --line:#dce3da;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+  --page-pad:clamp(22px,7.2vw,116px);
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
+body{background:var(--paper);font-family:var(--sans);line-height:1.62}
+.new-site .site-header{background:var(--paper);border-bottom:1px solid rgba(24,59,43,.12)}
+.fresh-hero{background:var(--paper);min-height:700px;padding-top:78px;padding-bottom:98px}
+.fresh-hero h1{font-family:var(--serif);font-size:clamp(66px,8vw,112px);line-height:.91;letter-spacing:-.035em;font-weight:400}
+.fresh-hero-copy>p{max-width:430px;line-height:1.72}
+.fresh-hero-visual{height:530px;margin-left:28px}
+.fresh-hero-visual:before{inset:-18px 26px 22px -18px;border-color:rgba(8,123,72,.32)}
+.fresh-hero-visual>img,.about-image-wrap>img,.message-photo img{transition:transform .65s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.fresh-hero-visual:hover>img,.about-image-wrap:hover>img,.message-photo:hover img{transform:scale(1.025)}
+.hero-photo-label{box-shadow:0 10px 25px rgba(18,50,33,.08)}
+.welcome-band{background:var(--paper);padding-top:100px;padding-bottom:100px}
+.welcome-band h2,.about-copy h2,.fresh-section-heading h2,.message-copy h2,.fresh-visit h2,.fresh-giving h2,.fresh-contact h2,.values-ribbon h2{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.025em}
+.service-panel{border-radius:2px}
+.fresh-about{background:var(--paper);padding-top:135px;padding-bottom:135px}
+.about-copy h2{font-size:clamp(58px,6.5vw,88px)}
+.about-image-wrap{height:610px}
+.values-ribbon{background:#e9eee7;padding-top:85px;padding-bottom:85px}
+.fresh-ministries,.fresh-sermons,.fresh-events{background:var(--paper);padding-top:120px;padding-bottom:120px}
+.fresh-section-heading h2{font-size:clamp(58px,6.3vw,82px)}
+.fresh-section-heading>p{max-width:330px}
+.fresh-ministry-grid{grid-template-columns:1.12fr 1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fresh-ministry-card{min-height:260px;border:0;border-right:1px solid var(--line);background:transparent;padding:30px 28px 35px}
+.fresh-ministry-card:first-child{padding-left:0}
+.fresh-ministry-card:last-child{border-right:0}
+.fresh-ministry-card:hover{background:rgba(232,239,231,.55);box-shadow:none;transform:translateY(-3px)}
+.ministry-card-icon{background:transparent;color:var(--orange);width:auto;height:auto;display:block}
+.ministry-card-icon svg{width:25px;height:25px;stroke-width:1.6}
+.fresh-ministry-card h3{font-family:var(--serif);font-size:28px;font-weight:400}
+.fresh-message{background:#e9eee7;padding-top:120px;padding-bottom:120px}
+.message-copy h2{font-size:clamp(65px,7vw,92px)}
+.message-photo{height:510px}
+.fresh-sermon-list article{grid-template-columns:125px 1fr 48px;padding:27px 0}
+.fresh-sermon-list h3{font-family:var(--serif);font-size:27px;font-weight:400}
+.fresh-events{padding-top:80px;padding-bottom:115px}
+.fresh-event-grid{grid-template-columns:1.25fr .9fr .9fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fresh-event-grid article{background:transparent;border-top:0;border-right:1px solid var(--line);padding:28px 27px 32px;min-height:220px}
+.fresh-event-grid article:first-child{padding-left:0}
+.fresh-event-grid article:last-child{border-right:0}
+.fresh-event-grid h3{font-family:var(--serif);font-size:28px;font-weight:400}
+.fresh-event-grid article>a{margin-top:12px}
+.prayer-callout{background:#ecefe8}
+.fresh-visit{background:var(--paper);padding-top:125px;padding-bottom:125px}
+.fresh-visit h2{font-size:clamp(65px,7vw,90px)}
+.visit-card{background:transparent;border:0;border-left:2px solid var(--green);padding:18px 0 18px 32px}
+.fresh-giving{background:var(--green-deep)}
+.fresh-contact{background:var(--paper);padding-top:110px;padding-bottom:110px}
+.fresh-contact h2{font-size:clamp(65px,7vw,88px)}
+.fresh-footer{background:#073522}
+.fresh-button,.nav-cta{border-radius:2px}
+.fresh-button{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,box-shadow .22s}
+.fresh-button:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(6,75,50,.15)}
+.fresh-button:active,.nav-cta:active,.round-arrow:active{transform:translateY(1px) scale(.98)}
+.primary-nav>a:not(.nav-cta){position:relative}
+.primary-nav>a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--orange);transition:right .22s ease}
+.primary-nav>a:not(.nav-cta):hover:after{right:0}
+.fresh-sermon-list article>a,.round-arrow,.fresh-social a{transition:transform .22s,background .22s,color .22s}
+.fresh-sermon-list article>a:hover{transform:translateY(-2px) scale(1.06);background:var(--orange);color:#fff}
+.site-shell button:active{transform:scale(.97)}
+@media(max-width:1000px){
+ .fresh-ministry-grid{grid-template-columns:repeat(2,1fr)}
+ .fresh-ministry-card:nth-child(2n){border-right:0}
+ .fresh-ministry-card:nth-child(3){padding-left:0}
+ .fresh-event-grid{grid-template-columns:1fr 1fr}
+ .fresh-event-grid article:nth-child(2){border-right:0}
+ .fresh-event-grid article:last-child{grid-column:1/-1;border-top:1px solid var(--line);padding-left:0}
+}
+@media(max-width:760px){
+ .fresh-hero{background:var(--paper);padding-top:58px;padding-bottom:70px;gap:40px}
+ .fresh-hero h1{font-size:clamp(62px,14vw,86px);line-height:.91}
+ .fresh-hero-visual{height:390px;margin:0 12px 0 0}
+ .welcome-band{padding-top:72px;padding-bottom:72px}
+ .fresh-about{padding-top:85px;padding-bottom:85px}
+ .about-image-wrap{height:420px}
+ .values-ribbon{padding-top:68px;padding-bottom:68px}
+ .fresh-ministries,.fresh-sermons,.fresh-events{padding-top:82px;padding-bottom:82px}
+ .fresh-ministry-grid{grid-template-columns:1fr;border-top:1px solid var(--line)}
+ .fresh-ministry-card,.fresh-ministry-card:first-child,.fresh-ministry-card:nth-child(3){padding:24px 4px 28px;border-right:0;border-bottom:1px solid var(--line);min-height:205px}
+ .fresh-ministry-card:last-child{border-bottom:0}
+ .fresh-ministry-card:hover{background:transparent;transform:translateX(3px)}
+ .fresh-message{padding-top:78px;padding-bottom:78px}
+ .message-photo{height:340px}
+ .fresh-event-grid{grid-template-columns:1fr;border-top:1px solid var(--line)}
+ .fresh-event-grid article,.fresh-event-grid article:first-child,.fresh-event-grid article:nth-child(2),.fresh-event-grid article:last-child{grid-column:auto;border-right:0;border-bottom:1px solid var(--line);border-top:0;padding:24px 2px;min-height:0}
+ .fresh-event-grid article:last-child{border-bottom:0}
+ .fresh-visit{padding-top:82px;padding-bottom:82px}
+ .visit-card{padding:10px 0 10px 20px}
+ .fresh-contact{padding-top:80px;padding-bottom:80px}
+ .fresh-sermon-list article{grid-template-columns:66px 1fr 34px;gap:12px}
+ .fresh-sermon-list h3{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.fresh-hero-visual>img,.about-image-wrap>img,.message-photo img{transition:none}}
