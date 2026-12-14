@@ -14,7 +14,7 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const systemReduced = useReducedMotion();
   const calm = reduceMotion || systemReduced;
   const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : fadeUp;
-  const nav = [["Home", "#home"], ["About", "#about"], ["Ministries", "#ministries"], ["Notices", "#notices"]];
+  const nav = [["Home", "#home"], ["About", "#about"], ["Administration", "#administration"], ["Notices", "#notices"]];
   const closeMenu = () => setMenuOpen(false);
   const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#contact";
   const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\\d]/g, "") : "#contact";
@@ -74,8 +74,8 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
 
       <section className="values-ribbon" id="our-values"><div><span>OUR HEART</span><h2>What we practise<br/>as a church.</h2></div><div className="value-ribbon-items"><article><Cross/><h3>Worship</h3><p>Honouring God together.</p></article><article><BookOpen/><h3>Growth</h3><p>Learning and living the Word.</p></article><article><Users/><h3>Fellowship</h3><p>Doing life as one family.</p></article><article><HandHeart/><h3>Service</h3><p>Showing Christ's love in action.</p></article></div></section>
 
-      <section className="fresh-ministries" id="ministries">
-        <div className="fresh-section-heading"><div><span className="section-tag">FIND YOUR PEOPLE</span><h2>Get involved<br/>at <em>FBMMC Ikate.</em></h2></div><p>Explore the church groups and activities listed below. Contact the church to confirm meeting times and how to join.</p></div>
+      <section className="fresh-ministries" id="administration">
+        <div className="fresh-section-heading"><div><span className="section-tag">CHURCH ADMINISTRATION</span><h2>Serving the church<br/>at <em>FBMMC Ikate.</em></h2></div><p>Meet the groups and teams that support the life and work of the church. Contact the church for further information.</p></div>
         <div className="fresh-ministry-grid">{content.ministries.map((ministry, i) => <motion.article className="fresh-ministry-card" key={ministry.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ delay: calm ? 0 : i * .06 }}><span className="ministry-index">0{i+1}</span><div className="ministry-card-icon">{i % 4 === 0 ? <Users/> : i % 4 === 1 ? <Heart/> : i % 4 === 2 ? <Music2/> : <BookOpen/>}</div><h3>{ministry.name}</h3><p>{ministry.description}</p>{ministry.status && <small>{ministry.status}</small>}<ArrowUpRight className="ministry-arrow"/></motion.article>)}</div>
       </section>
 
