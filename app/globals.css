@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
 
 :root{--green:#087b48;--green-deep:#064b32;--green-dark:#073522;--green-pale:#e9f3ec;--orange:#ee8734;--orange-pale:#fff0e3;--ink:#193629;--muted:#64776c;--paper:#fffefa;--line:#e2e9e3;--serif:'Playfair Display',Georgia,serif;--sans:'Manrope','DM Sans',Arial,sans-serif;--page-pad:clamp(22px,7vw,112px)}
