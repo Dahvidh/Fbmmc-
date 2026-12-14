@@ -14,14 +14,14 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const systemReduced = useReducedMotion();
   const calm = reduceMotion || systemReduced;
   const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : fadeUp;
-  const nav = [["Home", "#home"], ["About", "#about"], ["Ministries", "#ministries"], ["Messages", "#messages"], ["Events", "#events"]];
+  const nav = [["Home", "#home"], ["About", "#about"], ["Ministries", "#ministries"], ["Notices", "#notices"]];
   const closeMenu = () => setMenuOpen(false);
   const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#contact";
   const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\\d]/g, "") : "#contact";
 
   return <div className="site-shell new-site" style={{ fontSize: `${fontScale}rem` }}>
     <a className="skip-link" href="#main">Skip to content</a>
-    {content.announcements?.length > 0 && <div className="announcement"><span className="announcement-dot"/> {content.announcements[0]}</div>}
+    {content.announcements?.length > 0 && <a className="announcement" href="#notices"><span className="announcement-dot"/> Latest church notice <span className="announcement-more">View notices <ArrowRight size={14}/></span></a>}
     <header className="site-header" id="top">
       <a className="brand" href="#home" aria-label="FBMMC Ikate home" onClick={closeMenu}>
         <span className="brand-mark"><Cross size={23}/></span>
@@ -75,11 +75,19 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
         <div className="fresh-ministry-grid">{content.ministries.map((ministry, i) => <motion.article className="fresh-ministry-card" key={ministry.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ delay: calm ? 0 : i * .06 }}><span className="ministry-index">0{i+1}</span><div className="ministry-card-icon">{i % 4 === 0 ? <Users/> : i % 4 === 1 ? <Heart/> : i % 4 === 2 ? <Music2/> : <BookOpen/>}</div><h3>{ministry.name}</h3><p>{ministry.description}</p>{ministry.status && <small>{ministry.status}</small>}<ArrowUpRight className="ministry-arrow"/></motion.article>)}</div>
       </section>
 
-      <section className="fresh-message" id="messages"><div className="message-photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1300&q=85" alt="A peaceful church worship space"/><span className="play-mark"><Play fill="currentColor"/></span></div><div className="message-copy"><span className="section-tag">A WORD FOR YOUR WEEK</span><h2>Listen to<br/>the latest<br/><em>sermons.</em></h2><p>Listen to recent teaching and revisit messages from FBMMC Ikate.</p><a className="fresh-button" href="#sermon-library">Explore messages <ArrowRight size={17}/></a></div></section>
-
-      <section className="fresh-sermons" id="sermon-library"><div className="fresh-section-heading"><div><span className="section-tag">WATCH & LISTEN</span><h2>Recent<br/><em>messages.</em></h2></div><p>Browse the available recordings and teaching notes from the church.</p></div><div className="fresh-sermon-list">{content.sermons.length ? content.sermons.map(sermon => <article key={sermon.title}><span>{sermon.date}</span><div><h3>{sermon.title}</h3><p>{sermon.speaker || "FBMMC Ikate"}{sermon.description ? " · " + sermon.description : ""}</p></div>{sermon.url && <a href={sermon.url} target="_blank" rel="noreferrer" aria-label={`Play ${sermon.title}`}><Play size={17}/></a>}</article>) : <div className="fresh-empty">New messages and recordings will be shared here. Please check back soon.</div>}</div></section>
-
-      <section className="fresh-events" id="events"><div className="fresh-section-heading"><div><span className="section-tag">LIFE TOGETHER</span><h2>Church dates<br/>& <em>activities.</em></h2></div><p>Check the dates below for upcoming services, programmes and church activities.</p></div><div className="fresh-event-grid">{content.events.length ? content.events.map(event => <article key={event.title}><span className="event-date"><CalendarDays size={17}/>{event.date}</span><h3>{event.title}</h3><p>{event.description}</p>{event.link && <a href={event.link}>Event details <ArrowUpRight size={15}/></a>}</article>) : <div className="fresh-empty">Church events and announcements will appear here.</div>}</div></section>
+      <section className="fresh-events fresh-notices" id="notices">
+        <div className="fresh-section-heading"><div><span className="section-tag">CHURCH INFORMATION</span><h2>Announcements<br/>& <em>events.</em></h2></div><p>Important church updates, upcoming services, programmes and activities in one place.</p></div>
+        <div className="notices-layout">
+          <div className="notices-column">
+            <div className="notices-column-heading"><span className="section-tag">LATEST UPDATES</span><h3>Announcements</h3></div>
+            {content.announcements?.length ? <div className="announcement-list">{content.announcements.map((notice, i) => <article className="announcement-item" key={i}><span className="notice-number">{String(i + 1).padStart(2, "0")}</span><p>{notice}</p></article>)}</div> : <div className="fresh-empty">There are no announcements at the moment. Please check back for church updates.</div>}
+          </div>
+          <div className="notices-column">
+            <div className="notices-column-heading"><span className="section-tag">SAVE THE DATE</span><h3>Upcoming events</h3></div>
+            {content.events?.length ? <div className="notice-event-list">{content.events.map(event => <article className="notice-event-item" key={event.title}><span className="notice-event-date"><CalendarDays size={17}/>{event.date}</span><div><h4>{event.title}</h4><p>{event.description}</p>{event.link && <a href={event.link} target="_blank" rel="noreferrer">Event details <ArrowUpRight size={15}/></a>}</div></article>)}</div> : <div className="fresh-empty">No upcoming events have been published yet. Check back for dates and programme details.</div>}
+          </div>
+        </div>
+      </section>
 
       <section className="prayer-callout" id="prayer"><div className="prayer-icon"><Heart size={27}/></div><div><span>YOU DON'T HAVE TO WALK ALONE</span><h2>Can we pray with you?</h2><p>Whatever season of life you're in, we'd be honoured to stand with you in prayer.</p></div><a href={emailHref}>Share a prayer request <ArrowUpRight size={17}/></a></section>
 
