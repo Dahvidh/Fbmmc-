@@ -14,7 +14,7 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
   const systemReduced = useReducedMotion();
   const calm = reduceMotion || systemReduced;
   const reveal = calm ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : fadeUp;
-  const nav = [["Home", "#home"], ["About", "#about"], ["Administration", "#administration"], ["Notices", "#notices"]];
+  const nav = [["Home", "#home"], ["About", "#about"], ["Notices", "#notices"]];
   const closeMenu = () => setMenuOpen(false);
   const emailHref = content.email && !content.email.toLowerCase().includes("confirm") ? "mailto:" + content.email : "#contact";
   const phoneHref = content.phone && !content.phone.toLowerCase().includes("confirm") ? "tel:" + content.phone.replace(/[^+\\d]/g, "") : "#contact";
@@ -44,7 +44,7 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
           <div className="fresh-eyebrow"><span/> FOLAWIYO BANKOLE MEMORIAL METHODIST CHURCH</div>
           <h1>Worship.<br/>Learn.<br/><em>Belong.</em></h1>
           <p>Join us for Sunday worship, Bible teaching and practical ways to serve our community.</p>
-          <div className="fresh-hero-actions"><a className="fresh-button" href="#visit">Join us this Sunday <ArrowRight size={17}/></a><a className="fresh-link" href="#about">Get to know us <ArrowUpRight size={16}/></a></div>
+          <div className="fresh-hero-actions"><a className="fresh-button" href="#contact">Join us this Sunday <ArrowRight size={17}/></a><a className="fresh-link" href="#about">Get to know us <ArrowUpRight size={16}/></a></div>
           <div className="hero-trust"><span><Cross size={16}/> CHRIST-CENTRED</span><span><Users size={16}/> COMMUNITY-FOCUSED</span></div>
         </div>
         <div className="fresh-hero-visual">
@@ -58,13 +58,13 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
       <section className="welcome-band" id="welcome">
         <div className="welcome-band-heading"><span className="section-tag">YOU ARE WELCOME</span><h2>A church for worship,<br/>learning and <em>service.</em></h2></div>
         <p>At FBMMC Ikate, people of different ages and backgrounds gather to worship, study Scripture and support one another through everyday life.</p>
-        <a href="#visit" className="round-arrow" aria-label="Plan your visit"><ArrowUpRight/></a>
+        <a href="#contact" className="round-arrow" aria-label="Plan your visit"><ArrowUpRight/></a>
       </section>
 
       <section className="service-panel" aria-label="Service information">
         <div className="service-panel-title"><span className="service-icon"><Clock3 size={21}/></span><div><small>COME WORSHIP WITH US</small><strong>Gather with us</strong></div></div>
         <div className="service-panel-times">{content.serviceTimes.map(service => <div key={service.label}><span>{service.label}</span><strong>{service.time}</strong></div>)}</div>
-        <a href="#visit" className="service-more">VISITOR INFORMATION <ArrowRight size={15}/></a>
+        <a href="#contact" className="service-more">VISITOR INFORMATION <ArrowRight size={15}/></a>
       </section>
 
       <section className="fresh-about" id="about">
@@ -72,10 +72,6 @@ export default function ChurchSite({ content }: { content: SiteContent }) {
         <div className="about-copy"><span className="section-tag">A LITTLE ABOUT US</span><h2>Our Methodist<br/>heritage. Our<br/><em>shared purpose.</em></h2><p>Folawiyo Bankole Memorial Methodist Church is a Methodist congregation in Ikate, Surulere, Lagos.</p><p className="about-extra">We welcome individuals and families to take part in worship, join a ministry and contribute to the life of the church.</p><a className="text-arrow" href="#notices">View church announcements <ArrowRight size={17}/></a></div>
       </section>
 
-
-        <div className="fresh-section-heading"><div><span className="section-tag">CHURCH ADMINISTRATION</span><h2>Serving the church<br/>at <em>FBMMC Ikate.</em></h2></div><p>Meet the groups and teams that support the life and work of the church. Contact the church for further information.</p></div>
-        <div className="fresh-ministry-grid">{content.ministries.map((ministry, i) => <motion.article className="fresh-ministry-card" key={ministry.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ delay: calm ? 0 : i * .06 }}><span className="ministry-index">0{i+1}</span><div className="ministry-card-icon">{i % 4 === 0 ? <Users/> : i % 4 === 1 ? <Heart/> : i % 4 === 2 ? <Music2/> : <BookOpen/>}</div><h3>{ministry.name}</h3><p>{ministry.description}</p>{ministry.status && <small>{ministry.status}</small>}<ArrowUpRight className="ministry-arrow"/></motion.article>)}</div>
-      </section>
 
       <section className="fresh-events fresh-notices" id="notices">
         <div className="fresh-section-heading"><div><span className="section-tag">CHURCH INFORMATION</span><h2>Announcements<br/>& <em>events.</em></h2></div><p>Important church updates, upcoming services, programmes and activities in one place.</p></div>
